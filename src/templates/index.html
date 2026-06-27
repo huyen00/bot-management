@@ -1,0 +1,132 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>Bot Management </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+</head>
+
+<body>
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="{{url_for('static',filename='images/bot.jpg')}}" alt="logo" class="logo-img">
+                <span>Bot Manager</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active">
+                        <i class="fa-solid fa-users"></i>
+                        Users
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-robot"></i>
+                        Bots
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-comments"></i>
+                        Conversations
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main -->
+        <div class="main">
+
+            <!-- Header -->
+            <header class="header">
+
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle sidebar menu">
+                    <!-- <i class="fa-solid fa-bars"></i> -->
+                    <svg viewBox="64 64 896 896" focusable="false" fill="currentColor" width="1em" height="1em"
+                        data-icon="menu-fold" aria-hidden="true">
+                        <path
+                            d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 000 13.8z">
+                        </path>
+                    </svg>
+                </button>
+
+                <div class="header-right">
+                    <button class="setting-btn">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+
+                    <img src="https://i.pravatar.cc/40" alt="avatar" class="avatar">
+                </div>
+
+            </header>
+
+            <!-- Content -->
+            <section class="content">
+                <h1>Quản lý Users</h1>
+                <p style="margin-top:1rem;font-size:16px;">Quản lý thông tin user</p>
+                <div class="card-add-search">
+                    <input type="text" placeholder="Search users..." class="search-input">
+                    <div style="display: flex; gap: 1rem;align-items: center;">
+                        <form id="uploadForm" method="POST" enctype="multipart/form-data" action="/add">
+                            <label for="excelFile" class="btn-button btn-import" >
+                                📁 Import File
+                            </label>
+                            <input type="file" id="excelFile" name="file" accept=".xlsx,.xls" hidden>                   
+                        </form>
+                        <button class="btn-button btn-add"><i class="fa-solid fa-plus"></i> Thêm User</button>
+                        <!-- <button class="btn-button btn-clear"><i class="fa-solid fa-plus"></i> Clear All</button> -->
+                        <form id="clearForm" method="POST" action="/clearUsers">
+                            <button type="submit" class="btn-button btn-clear"><i class="fa-solid fa-trash"></i> Clear All</button>
+                        </form>
+                    </div>
+                </div>
+                <div>
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên</th>
+                            <th>Tuổi</th>
+                            <th>Email</th>
+                        </tr>
+                        {% if users %}
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user['ID'] }}</td>
+                            <td>{{ user['Tên'] }}</td>
+                            <td>{{ user['Tuổi'] }}</td>
+                            <td>{{ user['Email'] }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% endif %}
+
+
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const sidebar = document.querySelector(".sidebar");
+
+        if (menuToggle && sidebar) {
+            menuToggle.addEventListener("click", () => {
+                sidebar.classList.toggle("collapsed");
+            });
+        }
+
+        // Tu dong submit form sau khi chon file
+        const excelFileInput = document.getElementById("excelFile");
+        const uploadForm = document.getElementById("uploadForm");
+        if (excelFileInput && uploadForm) {
+            excelFileInput.addEventListener("change", function () {
+                if (this.files && this.files.length > 0) {
+                    uploadForm.submit();
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
